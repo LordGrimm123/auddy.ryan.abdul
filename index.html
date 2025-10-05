@@ -394,14 +394,15 @@
     const historyTable = $("historyTable"); 
 
     /***** State *****/ 
-    let me = null, myRole = null; 
-    let selectedId = null; // This will now store the slug, not the Firebase document ID 
-    // id -> { firebaseDocId, name, baseline, price, defaultBaseline, frozen } 
-    let stocks = {}; // Keyed by slug(name) 
+    let me = null, myRole = null;
+    let selectedId = null; // This will now store the slug, not the Firebase document ID
+    let myTrader = null; // <--- This is the line you ADD
+    // id -> { firebaseDocId, name, baseline, price, defaultBaseline, frozen }
+    let stocks = {}; // Keyed by slug(name)
 
-    // chart state (bar graph) 
-    let series = []; 
-    let lastSampleTime = 0; 
+    // chart state (bar graph)
+    let series = [];
+    let lastSampleTime = 0;
 
     // price step timer 
     // DECREASED DELAY: TICK_MS from 3000 to 1000 for more responsiveness 
