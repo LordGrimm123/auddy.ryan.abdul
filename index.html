@@ -429,7 +429,7 @@
     function jumpOnce(stock){ 
       const base = Number.isFinite(stock.baseline) ? stock.baseline : (stock.defaultBaseline||500); 
       if (stock.frozen) { stock.price = base; return; } 
-      const mag = 0.01 + Math.random()*0.02; // 1–3% 
+      const mag = 0.04 + Math.random()*0.01; // 1–3% 
       const sign = Math.random() < 0.5 ? -1 : 1; 
       const next = base * (1 + sign*mag); 
       stock.price = Math.round(next * 100) / 100; 
